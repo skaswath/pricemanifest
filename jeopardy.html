@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Frontier Jeopardy — Manifest Destiny</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=Rye&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#f5c518;--blue-dark:#080e3a;--blue-mid:#0a1a60;--blue-light:#0d2d90;--accent:#00aaff;--correct:#44dd88;--wrong:#ff4444;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Crimson Pro',serif;background:var(--blue-dark);display:flex;flex-direction:column;}
+
+/* ── NAV ── */
+nav{background:rgba(4,6,28,.95);border-bottom:2px solid rgba(0,170,255,.25);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;flex-shrink:0;height:48px;}
+.nav-brand{font-family:'Rye',cursive;color:var(--gold);font-size:.85rem;letter-spacing:.08em;}
+.nav-links{display:flex;}
+.nav-links a{color:rgba(200,220,255,.65);text-decoration:none;padding:.6rem 1rem;font-family:'Playfair Display',serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transition:all .2s;border-left:1px solid rgba(0,170,255,.15);}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(0,170,255,.1);}
+
+/* ── LAYOUT ── */
+.game-wrap{flex:1;display:flex;flex-direction:column;padding:.6rem .8rem .4rem;overflow:hidden;gap:.5rem;}
+
+/* ── TITLE ── */
+.game-title{text-align:center;flex-shrink:0;}
+.game-title h1{font-family:'Rye',cursive;font-size:clamp(1.4rem,3.5vw,2.4rem);background:linear-gradient(180deg,#fff,#66ccff,#0077cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 16px rgba(0,170,255,.5));letter-spacing:.05em;line-height:1;}
+.game-title p{color:rgba(200,220,255,.6);font-family:'Playfair Display',serif;font-style:italic;font-size:.78rem;margin-top:.15rem;}
+
+/* ── SCOREBOARD ── */
+.scoreboard{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;flex-shrink:0;}
+.score-card{background:linear-gradient(160deg,#1a0a3a,#0a1a50);border:1.5px solid rgba(0,140,255,.3);border-radius:7px;padding:.4rem .3rem;text-align:center;}
+.score-name{font-family:'Rye',cursive;font-size:.58rem;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.15rem;}
+.score-val{font-family:'Playfair Display',serif;font-weight:700;font-size:1.3rem;color:#fff;text-shadow:0 0 12px rgba(0,180,255,.8);line-height:1;}
+.score-val.bump{animation:bump .35s ease;}
+@keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.score-btns{display:flex;gap:2px;justify-content:center;margin-top:.25rem;}
+.sbtn{height:20px;border-radius:3px;border:none;cursor:pointer;font-size:.68rem;font-weight:700;padding:0 4px;transition:all .18s;font-family:'Playfair Display',serif;}
+.sbtn.p{background:rgba(0,100,220,.4);color:#88ccff;border:1px solid rgba(0,140,255,.4);}
+.sbtn.p:hover{background:#0066cc;color:#fff;}
+.sbtn.m{background:rgba(180,0,0,.25);color:#ff9999;border:1px solid rgba(220,50,50,.3);}
+.sbtn.m:hover{background:#aa0000;color:#fff;}
+.sbtn.c{background:rgba(60,0,100,.4);color:#cc99ff;border:1px solid rgba(130,50,220,.3);font-size:.6rem;}
+.sbtn.c:hover{background:#5500bb;color:#fff;}
+
+/* ── BOARD ── */
+.board-wrap{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;height:100%;}
+.cat-header{background:linear-gradient(160deg,#0a1f6e,#0d2d90);border:1.5px solid rgba(0,140,255,.55);border-radius:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Rye',cursive;font-size:clamp(.55rem,1.1vw,.82rem);color:#cce8ff;letter-spacing:.03em;line-height:1.25;padding:.3rem;}
+.j-cell{background:linear-gradient(160deg,#0a1550,#081045);border:1.5px solid rgba(0,100,220,.4);border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-family:'Rye',cursive;color:var(--gold);font-size:clamp(.9rem,2vw,1.45rem);text-shadow:0 0 8px rgba(245,197,24,.5);user-select:none;}
+.j-cell:hover{background:linear-gradient(160deg,#0d2070,#0e1c8a);border-color:rgba(0,180,255,.7);transform:scale(1.04);box-shadow:0 0 18px rgba(0,140,255,.3);}
+.j-cell.used{background:#050b22 !important;border-color:rgba(0,20,60,.3) !important;cursor:not-allowed !important;pointer-events:none !important;transform:none !important;box-shadow:none !important;color:transparent !important;}
+
+/* ── RESET BTN ── */
+.reset-row{text-align:center;flex-shrink:0;}
+.reset-btn{padding:.35rem 1.5rem;background:transparent;border:1.5px solid rgba(0,140,255,.35);color:rgba(136,204,255,.7);border-radius:4px;font-family:'Playfair Display',serif;font-size:.78rem;cursor:pointer;transition:all .25s;}
+.reset-btn:hover{background:rgba(0,140,255,.15);color:#fff;border-color:#0af;}
+
+/* ── QUESTION OVERLAY ── */
+.overlay{position:fixed;inset:0;z-index:9000;background:rgba(0,0,15,.93);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .22s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:linear-gradient(155deg,#080e3a,#050c2e);border:2px solid rgba(0,160,255,.55);border-radius:14px;padding:2rem 2rem 1.6rem;max-width:640px;width:100%;box-shadow:0 0 60px rgba(0,140,255,.2);transform:scale(.93) translateY(12px);transition:transform .22s;max-height:90vh;overflow-y:auto;}
+.overlay.open .modal{transform:scale(1) translateY(0);}
+.modal-cat{font-family:'Rye',cursive;color:#88ccff;font-size:.75rem;letter-spacing:.22em;margin-bottom:.3rem;}
+.modal-pts{font-family:'Rye',cursive;color:var(--gold);font-size:2.4rem;text-shadow:0 0 20px rgba(245,197,24,.6);margin-bottom:1.2rem;line-height:1;}
+.modal-q{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:#e8f4ff;line-height:1.6;margin-bottom:1.3rem;}
+.opts{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.1rem;}
+.opt{padding:.65rem 1.1rem;border:1.5px solid rgba(0,140,255,.3);border-radius:6px;background:rgba(0,40,120,.3);color:#cce8ff;font-family:'Crimson Pro',serif;font-size:1rem;cursor:pointer;transition:all .18s;text-align:left;line-height:1.4;}
+.opt:hover:not(.locked){border-color:#0af;background:rgba(0,100,200,.35);color:#fff;}
+.opt.correct-a{border-color:var(--correct) !important;background:rgba(0,110,55,.35) !important;color:#88ffcc !important;cursor:default;}
+.opt.wrong-a{border-color:var(--wrong) !important;background:rgba(120,0,0,.3) !important;color:#ffaaaa !important;cursor:default;}
+.opt.locked{cursor:default;}
+.reveal-text{font-family:'Playfair Display',serif;font-style:italic;font-size:.92rem;color:#aad4ff;margin-bottom:1.1rem;line-height:1.55;border-left:3px solid rgba(0,140,255,.45);padding:.35rem .75rem;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s,max-height .35s;}
+.reveal-text.show{opacity:1;max-height:200px;}
+.award-section{display:none;margin-bottom:1rem;}
+.award-section.show{display:block;}
+.award-label{color:#88ccff;font-family:'Playfair Display',serif;font-size:.85rem;margin-bottom:.45rem;}
+.award-btns{display:flex;flex-wrap:wrap;gap:.35rem;}
+.award-btn{padding:.38rem .85rem;background:rgba(0,80,180,.3);border:1.5px solid rgba(0,140,255,.35);color:#88ccff;border-radius:4px;cursor:pointer;font-family:'Playfair Display',serif;font-size:.85rem;transition:all .18s;}
+.award-btn:hover:not(.awarded){background:rgba(0,140,255,.4);color:#fff;}
+.award-btn.awarded{background:rgba(0,110,55,.45);border-color:var(--correct);color:#88ffcc;cursor:default;}
+.close-btn{display:block;width:100%;padding:.7rem;background:rgba(0,60,160,.3);border:1.5px solid rgba(0,140,255,.4);border-radius:6px;color:#88ccff;font-family:'Rye',cursive;font-size:.88rem;cursor:pointer;transition:all .25s;}
+.close-btn:hover{background:rgba(0,140,255,.35);color:#fff;}
+
+/* ── CUSTOM MODAL ── */
+.custom-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,15,.88);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.custom-overlay.open{opacity:1;pointer-events:all;}
+.custom-modal{background:linear-gradient(155deg,#120828,#0a0520);border:2px solid rgba(130,50,220,.55);border-radius:11px;padding:1.6rem;max-width:320px;width:90%;box-shadow:0 0 40px rgba(100,0,220,.2);}
+.custom-modal h3{font-family:'Rye',cursive;color:#cc99ff;font-size:1rem;margin-bottom:.7rem;text-align:center;}
+.custom-modal p{color:#c8a8ff;font-family:'Playfair Display',serif;font-size:.85rem;margin-bottom:.7rem;text-align:center;}
+.custom-input{width:100%;padding:.6rem .9rem;background:rgba(0,0,40,.6);border:2px solid rgba(130,50,220,.45);border-radius:5px;color:#fff;font-family:'Playfair Display',serif;font-size:1rem;text-align:center;margin-bottom:.3rem;}
+.custom-input:focus{outline:none;border-color:#9944ff;}
+.custom-hint{color:rgba(200,160,255,.5);font-size:.75rem;text-align:center;margin-bottom:.75rem;font-style:italic;}
+.custom-btns{display:flex;gap:.45rem;}
+.c-ok{flex:1;padding:.55rem;background:#6600cc;border:none;border-radius:5px;color:#fff;font-family:'Rye',cursive;font-size:.85rem;cursor:pointer;}
+.c-ok:hover{background:#8800ff;}
+.c-cancel{flex:1;padding:.55rem;background:rgba(80,0,120,.3);border:1.5px solid rgba(130,50,220,.35);border-radius:5px;color:#cc99ff;font-family:'Rye',cursive;font-size:.85rem;cursor:pointer;}
+.c-cancel:hover{background:rgba(130,50,220,.25);}
+
+@media(max-width:700px){
+  .scoreboard{grid-template-columns:repeat(3,1fr);}
+  .board{grid-template-columns:repeat(2,1fr);}
+  .sbtn.c{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Manifest Destiny</div>
+  <div class="nav-links">
+    <a href="index.html">Information</a>
+    <a href="jeopardy.html" class="active">Jeopardy</a>
+  </div>
+</nav>
+
+<div class="game-wrap">
+  <div class="game-title">
+    <h1>Frontier Jeopardy</h1>
+    <p>Pick a category &amp; point value — award points to whichever team answers first!</p>
+  </div>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+  <div class="reset-row">
+    <button class="reset-btn" id="resetBtn">↺ Reset Board &amp; Scores</button>
+  </div>
+</div>
+
+<!-- Question Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-cat" id="mCat"></div>
+    <div class="modal-pts" id="mPts"></div>
+    <div class="modal-q"   id="mQ"></div>
+    <div class="opts"      id="mOpts"></div>
+    <div class="reveal-text" id="mReveal"></div>
+    <div class="award-section" id="mAward">
+      <div class="award-label">Award points to:</div>
+      <div class="award-btns" id="mAwardBtns"></div>
+    </div>
+    <button class="close-btn" id="closeBtn">Close &amp; Mark Used</button>
+  </div>
+</div>
+
+<!-- Custom Points Modal -->
+<div class="custom-overlay" id="customOverlay">
+  <div class="custom-modal">
+    <h3>Custom Points</h3>
+    <p id="customLabel">Adjust score</p>
+    <input class="custom-input" type="number" id="customInput" placeholder="e.g. 250" step="50"/>
+    <div class="custom-hint">Use negative numbers to deduct</div>
+    <div class="custom-btns">
+      <button class="c-ok"     id="cOk">Apply</button>
+      <button class="c-cancel" id="cCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   QUESTION BANK — all 8 slide MCQs + 12 more = 20 total
+   Questions are shuffled per refresh so each tab load
+   shows different questions behind each tile.
+══════════════════════════════════════════════ */
+const ALL_QS = {
+  oregon:[
+    // From slideshow
+    {q:'Which factor most directly explains why the Oregon Trail strengthened U.S. claims to the Oregon Territory?',
+     o:['The U.S. sent troops to occupy the region','Large numbers of American settlers established permanent communities there','Native tribes formally ceded the land','Mexico sold the territory'],c:1,
+     r:'American settlers physically living there was the strongest claim — more powerful than any treaty or military force.'},
+    {q:'The dangers on the Oregon Trail most clearly illustrate which broader reality of Manifest Destiny?',
+     o:['Expansion required strong naval power','Westward movement depended entirely on government funding','Ideological beliefs often outweighed practical risks and hardships','Most Americans opposed westward expansion'],c:2,
+     r:'Settlers knowingly risked cholera, starvation, and death — proving that the ideology of Manifest Destiny outweighed any practical obstacle.'},
+    // Extra
+    {q:'What year earned the nickname "Great Migration" when 1,000+ settlers used the Oregon Trail for the first time?',
+     o:['1836','1840','1843','1850'],c:2,
+     r:'1843 proved large wagon trains could survive the full journey, opening the floodgates for mass westward migration.'},
+    {q:'Roughly how many total people traveled the Oregon Trail between the 1840s and 1860s?',
+     o:['About 50,000','About 150,000','About 400,000','Over 1 million'],c:2,
+     r:'Historians estimate around 400,000 people made the journey — one of the largest overland mass migrations in American history.'},
+    {q:'Who coined the phrase "Manifest Destiny" that gave the westward migration its ideological name?',
+     o:['Abraham Lincoln','John L. O\'Sullivan','James K. Polk','Brigham Young'],c:1,
+     r:'Newspaper editor John L. O\'Sullivan coined "Manifest Destiny" in 1845, giving a name to the belief that U.S. expansion was divinely ordained.'},
+    {q:'The U.S. and Britain settled their shared claim on Oregon Territory at which parallel in 1846?',
+     o:['42nd parallel','45th parallel','49th parallel','54th parallel'],c:2,
+     r:'The Oregon Treaty of 1846 set the U.S.-Canada border at the 49th parallel, ending years of joint occupation.'},
+  ],
+  santafe:[
+    // From slideshow
+    {q:'What was the primary purpose of the Santa Fe Trail when it was established in 1821?',
+     o:['To spread Christianity into the Southwest','To create a military base in New Mexico','To establish trade between the U.S. and Mexican territories','To search for gold in California'],c:2,
+     r:'The Santa Fe Trail was a commercial highway — American merchants trading manufactured goods for Mexican silver, mules, and furs.'},
+    {q:'Why were the Santa Fe Trail and the Old Spanish Trail significant in American history?',
+     o:['They directly caused the Civil War','They helped increase American economic influence and interest in the Southwest','They were mainly used to transport enslaved people westward','They replaced all other trade routes in North America'],c:1,
+     r:"The trails grew American economic and political influence in the Southwest, eventually contributing to the Mexican-American War."},
+    // Extra
+    {q:'The Old Spanish Trail (1830) connected Santa Fe to which major city?',
+     o:['San Francisco','Tucson','Santa Barbara','Los Angeles'],c:3,
+     r:'The Old Spanish Trail ran from Santa Fe all the way to Los Angeles, extending American commercial reach to the Pacific coast.'},
+    {q:'What did American merchants primarily bring BACK east after trading on the Santa Fe Trail?',
+     o:['Cotton and tobacco','Silver, mules, and furs','Gold and turquoise','Cattle and horses'],c:1,
+     r:'Mexican silver, mules, and furs — especially silver — were enormously valuable to U.S. merchants on the return trip.'},
+    {q:'Before 1821, what Spanish policy had blocked Americans from trading in the Southwest?',
+     o:['Isolationism','Mercantilism / colonial trade ban','Free trade agreements','The Monroe Doctrine'],c:1,
+     r:"Spain's mercantilist colonial policy banned all foreign trade in New Spain — Mexico's 1821 independence immediately reversed this."},
+    {q:'Which railroad was later named after and followed the path of the Santa Fe Trail?',
+     o:['Union Pacific Railroad','Central Pacific Railroad','Atchison Topeka & Santa Fe Railway','Southern Pacific Railroad'],c:2,
+     r:'The Atchison, Topeka & Santa Fe Railway was literally named after the trail, following nearly the same path across the Southwest.'},
+  ],
+  mormon:[
+    // From slideshow
+    {q:'Brigham Young led the Saints into territory outside U.S. jurisdiction. Why was that a smart strategy?',
+     o:['The land was far more fertile than anything in the U.S.','Being outside the U.S. put them beyond the reach of mobs and government','Mexico promised them complete religious freedom','The U.S. government paid them to settle the region'],c:1,
+     r:"The Saints had been violently persecuted in three U.S. states. Going outside U.S. jurisdiction meant federal authorities and mobs couldn't legally touch them."},
+    {q:'The Utah War (1857) proved which point about Manifest Destiny?',
+     o:['The U.S. respected Mormon self-governance','No matter how far west settlers went, U.S. federal authority followed','The federal government only cared about economic control','Religious groups were treated differently from other settlers'],c:1,
+     r:"The Utah War showed there was nowhere to hide — U.S. federal authority followed settlers everywhere. Manifest Destiny meant total coast-to-coast control."},
+    // Extra
+    {q:'In what state was the LDS Church originally founded by Joseph Smith in 1830?',
+     o:['Ohio','Missouri','New York','Illinois'],c:2,
+     r:"Joseph Smith founded the church in Fayette, upstate New York — though it was soon forced westward by persecution."},
+    {q:'In 1847, the Salt Lake Valley was technically in whose territory — not the United States?',
+     o:['Spain','Britain','Mexico','The Republic of Texas'],c:2,
+     r:"In 1847 the Salt Lake Valley was Mexican territory — exactly why the Saints chose it as their refuge."},
+    {q:'What technique did Mormon settlers use to make the arid Salt Lake Valley farmable?',
+     o:['Crop rotation','Terraced farming','Irrigation canals','Controlled burning'],c:2,
+     r:'The Saints built extensive irrigation canals to carry mountain snowmelt to their crops — a model later copied across the entire arid West.'},
+    {q:'The LDS Church was founded during which major religious movement?',
+     o:['The Great Reformation','The First Great Awakening','The Second Great Awakening','The Enlightenment'],c:2,
+     r:"The Second Great Awakening was a wave of religious revivalism that spawned dozens of new denominations — the LDS Church was among them."},
+  ],
+  alamo:[
+    // From slideshow
+    {q:'Under Mexico\'s 1824 Constitution, American settlers in Texas were required to do what?',
+     o:['Pay a land tax to the Mexican government','Give up their U.S. citizenship permanently','Convert to Catholicism and become Mexican citizens','Get approval from the Spanish Crown before settling'],c:2,
+     r:"Mexico's 1824 Constitution required American settlers to convert to Catholicism and become Mexican citizens — conditions most settlers ignored, feeding massive political tension."},
+    {q:'The Alamo defenders all died. So why is it considered a turning point in the Texas Revolution?',
+     o:["It significantly weakened Santa Anna's army",'Its propaganda value fueled the rage that won San Jacinto','It convinced the U.S. government to secretly send military aid','Santa Anna agreed to a ceasefire'],c:1,
+     r:'"Remember the Alamo!" became the emotional rallying cry that drove Sam Houston\'s forces to crush Santa Anna at San Jacinto just weeks later.'},
+    // Extra
+    {q:'What was the Alamo originally constructed as in the early 1700s?',
+     o:['Military fort','Trading post','Catholic mission','Government courthouse'],c:2,
+     r:'The Alamo was Mission San Antonio de Valero — a Spanish Catholic mission, not originally built as a military fort at all.'},
+    {q:'Exactly how many days did the Battle of the Alamo siege last?',
+     o:['7 days','10 days','13 days','18 days'],c:2,
+     r:"The siege ran from February 23 to March 6, 1836 — exactly 13 days before Santa Anna's final assault overwhelmed the defenders."},
+    {q:'Which battle, fought just weeks after the Alamo, actually won Texas its independence?',
+     o:['Battle of Gonzales','Battle of Coleto Creek','Battle of San Jacinto','Battle of Bexar'],c:2,
+     r:'Sam Houston defeated and captured Santa Anna at San Jacinto on April 21, 1836 — screaming "Remember the Alamo!" as his forces charged.'},
+    {q:'For approximately how many years did the Republic of Texas exist independently before U.S. annexation?',
+     o:['3 years','6 years','9 years','12 years'],c:2,
+     r:"Texas was its own republic from 1836 to 1845 — roughly 9 years — before U.S. annexation triggered the Mexican-American War."},
+  ],
+};
+
+/* Shuffle helper */
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+/* Pick 5 random questions per category on each page load */
+const CATS_DATA = [
+  {name:'Oregon Trail',  key:'oregon',  color:'#5ab4ff'},
+  {name:'Santa Fe Trail',key:'santafe', color:'#f5c518'},
+  {name:'Mormon Trail',  key:'mormon',  color:'#88ffcc'},
+  {name:'The Alamo',     key:'alamo',   color:'#ff8888'},
+];
+const PTS = [100,200,300,400,500];
+
+// Build the question grid: 5 shuffled questions per category
+const QS = CATS_DATA.map(cat => shuffle(ALL_QS[cat.key]).slice(0,5));
+
+/* Teams */
+const TEAMS  = ['Team B','Team C','Team D','Team E','Team F','Team G'];
+const COLORS = ['#5ab4ff','#f5c518','#ff8844','#66ff99','#ff88dd','#cc99ff'];
+let scores = TEAMS.map(()=>0);
+let usedCells = {};
+let activeKey = null;
+let customTeam = -1;
+
+/* ── SCOREBOARD ── */
+function buildScoreboard(){
+  const sb = document.getElementById('scoreboard');
+  sb.innerHTML='';
+  TEAMS.forEach((t,i)=>{
+    const c=document.createElement('div');
+    c.className='score-card';
+    c.innerHTML=`
+      <div class="score-name" style="color:${COLORS[i]}">${t}</div>
+      <div class="score-val" id="sv-${i}">${scores[i]}</div>
+      <div class="score-btns">
+        <button class="sbtn p" onclick="adj(${i},100)">+100</button>
+        <button class="sbtn m" onclick="adj(${i},-100)">−100</button>
+        <button class="sbtn c" onclick="openCustom(${i})">±?</button>
+      </div>`;
+    sb.appendChild(c);
+  });
+}
+function adj(i,d){scores[i]=Math.max(0,scores[i]+d);flash(i);}
+function flash(i){
+  const el=document.getElementById('sv-'+i);
+  if(!el)return;
+  el.textContent=scores[i];
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+}
+
+/* ── CUSTOM POINTS ── */
+function openCustom(i){
+  customTeam=i;
+  document.getElementById('customLabel').textContent='Adjust score for '+TEAMS[i];
+  document.getElementById('customInput').value='';
+  document.getElementById('customOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('customInput').focus(),50);
+}
+document.getElementById('cOk').addEventListener('click',()=>{
+  const v=parseInt(document.getElementById('customInput').value,10);
+  if(!isNaN(v)&&customTeam>=0){scores[customTeam]=Math.max(0,scores[customTeam]+v);flash(customTeam);}
+  document.getElementById('customOverlay').classList.remove('open');
+  customTeam=-1;
+});
+document.getElementById('cCancel').addEventListener('click',()=>{
+  document.getElementById('customOverlay').classList.remove('open');customTeam=-1;
+});
+document.getElementById('customInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter') document.getElementById('cOk').click();
+  if(e.key==='Escape') document.getElementById('cCancel').click();
+});
+
+/* ── BOARD ── */
+function buildBoard(){
+  const board=document.getElementById('board');
+  board.innerHTML='';
+  CATS_DATA.forEach(cat=>{
+    const h=document.createElement('div');
+    h.className='cat-header';
+    h.textContent=cat.name;
+    board.appendChild(h);
+  });
+  PTS.forEach((p,pi)=>{
+    CATS_DATA.forEach((_,ci)=>{
+      const key=ci+'-'+pi;
+      const used=!!usedCells[key];
+      const cell=document.createElement('div');
+      cell.className='j-cell'+(used?' used':'');
+      cell.id='cell-'+key;
+      cell.dataset.ci=ci;
+      cell.dataset.pi=pi;
+      if(!used) cell.textContent=p;
+      board.appendChild(cell);
+    });
+  });
+}
+
+document.getElementById('board').addEventListener('click',function(e){
+  const cell=e.target.closest('.j-cell');
+  if(!cell||cell.classList.contains('used'))return;
+  openQ(parseInt(cell.dataset.ci,10),parseInt(cell.dataset.pi,10));
+});
+
+/* ── OPEN QUESTION ── */
+function openQ(ci,pi){
+  const key=ci+'-'+pi;
+  if(usedCells[key])return;
+  activeKey=key;
+  const q=QS[ci][pi], p=PTS[pi];
+  document.getElementById('mCat').textContent=CATS_DATA[ci].name;
+  document.getElementById('mPts').textContent=p+' pts';
+  document.getElementById('mQ').textContent=q.q;
+  const rev=document.getElementById('mReveal');
+  rev.textContent='';rev.classList.remove('show');
+  document.getElementById('mAward').classList.remove('show');
+  const optsEl=document.getElementById('mOpts');
+  optsEl.innerHTML='';
+  q.o.forEach((opt,oi)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.textContent=opt;
+    btn.addEventListener('click',()=>{
+      optsEl.querySelectorAll('.opt').forEach((b,bi)=>{
+        b.classList.add('locked');
+        if(bi===q.c) b.classList.add('correct-a');
+        else if(bi===oi) b.classList.add('wrong-a');
+      });
+      rev.textContent=q.r;rev.classList.add('show');
+      document.getElementById('mAward').classList.add('show');
+    });
+    optsEl.appendChild(btn);
+  });
+  const ab=document.getElementById('mAwardBtns');
+  ab.innerHTML='';
+  TEAMS.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='award-btn';
+    b.textContent=t;
+    b.style.cssText=`border-color:${COLORS[i]};color:${COLORS[i]}`;
+    b.addEventListener('click',()=>{
+      if(b.classList.contains('awarded'))return;
+      scores[i]+=p;flash(i);
+      b.classList.add('awarded');b.textContent=' '+t;
+    });
+    ab.appendChild(b);
+  });
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+/* ── CLOSE ── */
+function closeModal(){
+  if(activeKey){
+    usedCells[activeKey]=true;
+    const cell=document.getElementById('cell-'+activeKey);
+    if(cell){cell.classList.add('used');cell.textContent='';cell.style.pointerEvents='none';}
+  }
+  activeKey=null;
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('closeBtn').addEventListener('click',closeModal);
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+/* ── RESET ── */
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset the board and all scores?'))return;
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+  scores=TEAMS.map(()=>0);
+  usedCells={};activeKey=null;
+  buildScoreboard();buildBoard();
+});
+
+/* ── ESC ── */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('overlay').classList.contains('open'))closeModal();
+    if(document.getElementById('customOverlay').classList.contains('open'))document.getElementById('cCancel').click();
+  }
+});
+
+/* ── INIT ── */
+buildScoreboard();
+buildBoard();
+</script>
+</body>
+</html>
