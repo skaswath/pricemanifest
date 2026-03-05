@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Manifest Destiny — Team A</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Rye&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#c9933a;--ember:#ff6b1a;--parchment:#f5e6c8;--deep:#0e0805;
+  --sage:#5a7a4a;--rust:#8b3a1a;--cream:#fdf6e3;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Crimson Pro',serif;background:var(--deep);color:#1a0e06;overflow-x:hidden;}
+
+/*  NAV  */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(8,4,0,.92);backdrop-filter:blur(12px);border-bottom:2px solid rgba(201,147,58,.4);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+.nav-brand{font-family:'Rye',cursive;color:var(--gold);font-size:1rem;letter-spacing:.08em;padding:1rem 0;white-space:nowrap;}
+.nav-links{display:flex;gap:0;}
+.nav-links a{color:rgba(245,230,200,.75);text-decoration:none;padding:.9rem 1.1rem;font-family:'Playfair Display',serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;transition:all .25s;border-left:1px solid rgba(201,147,58,.15);}
+.nav-links a:hover,.nav-links a.active{background:rgba(201,147,58,.15);color:var(--gold);}
+
+/*  HERO  */
+.hero{min-height:100vh;padding-top:56px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-x:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1600&q=80');background-size:cover;background-position:center;filter:brightness(.35) sepia(.4);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,4,0,.3) 0%,rgba(8,4,0,.6) 60%,rgba(8,4,0,.95) 100%);}
+.hero-content{position:relative;z-index:2;padding:2rem;}
+.hero-eyebrow{font-family:'Playfair Display',serif;font-size:.85rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;opacity:.9;}
+.hero h1{font-family:'Rye',cursive;font-size:clamp(3.5rem,10vw,8rem);background:linear-gradient(180deg,#fff8e0,#ffd080 30%,#ff8c00 70%,#cc2200);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(255,100,0,.5));line-height:1;letter-spacing:.03em;}
+.hero-sub{font-family:'Playfair Display',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:rgba(245,220,170,.85);margin-top:1.2rem;letter-spacing:.25em;text-transform:uppercase;}
+.hero-desc{max-width:600px;margin:1.5rem auto 0;color:rgba(245,220,170,.65);font-size:1.05rem;font-style:italic;line-height:1.7;}
+.hero-scroll{margin-top:3rem;color:var(--gold);font-size:1.5rem;animation:bob 2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/*  TOPIC SECTIONS  */
+.topic{position:relative;overflow-x:hidden;}
+.topic-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-attachment:fixed;transition:transform .1s;}
+.topic-bg-overlay{position:absolute;inset:0;}
+.topic-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:5rem 2rem;}
+
+/* Oregon — warm sepia */
+#oregon .topic-bg{background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80');}
+#oregon .topic-bg-overlay{background:linear-gradient(135deg,rgba(40,20,5,.88) 0%,rgba(60,35,10,.82) 100%);}
+
+/* Santa Fe — desert */
+#santafe .topic-bg{background-image:url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600&q=80');}
+#santafe .topic-bg-overlay{background:linear-gradient(135deg,rgba(50,25,5,.88) 0%,rgba(80,45,10,.82) 100%);}
+
+/* Mormon — mountains */
+#mormon .topic-bg{background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=80');}
+#mormon .topic-bg-overlay{background:linear-gradient(135deg,rgba(5,20,45,.88) 0%,rgba(10,35,70,.82) 100%);}
+
+/* Alamo — stone */
+#alamo .topic-bg{background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80');}
+#alamo .topic-bg-overlay{background:linear-gradient(135deg,rgba(45,10,5,.88) 0%,rgba(70,20,10,.82) 100%);}
+
+/*  SECTION LABEL  */
+.section-label{display:inline-flex;align-items:center;gap:.6rem;font-family:'Rye',cursive;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:.8;}
+.section-label::before,.section-label::after{content:'';flex:1;height:1px;background:var(--gold);opacity:.4;width:30px;}
+
+/*  TOPIC HEADER  */
+.topic-header{margin-bottom:3rem;}
+.topic-year{font-family:'Rye',cursive;font-size:.85rem;color:var(--gold);letter-spacing:.35em;opacity:.75;margin-bottom:.4rem;}
+.topic-title{font-family:'Rye',cursive;font-size:clamp(2.2rem,5vw,3.8rem);color:var(--parchment);text-shadow:0 2px 20px rgba(0,0,0,.6);line-height:1.05;}
+.topic-tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;color:rgba(245,220,170,.65);margin-top:.6rem;}
+
+/*  CONTENT GRID  */
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;}
+.content-grid.three{grid-template-columns:repeat(3,1fr);}
+.content-grid.full{grid-template-columns:1fr;}
+
+/*  INFO CARD  */
+.info-card{background:rgba(253,246,227,.07);border:1px solid rgba(201,147,58,.25);border-radius:10px;padding:1.8rem;backdrop-filter:blur(6px);}
+.info-card h3{font-family:'Playfair Display',serif;font-size:.78rem;color:var(--gold);text-transform:uppercase;letter-spacing:.2em;margin-bottom:1.1rem;padding-bottom:.6rem;border-bottom:1px solid rgba(201,147,58,.25);}
+.info-card ul{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.info-card ul li{font-size:1rem;line-height:1.6;color:rgba(245,225,185,.88);padding-left:1.4rem;position:relative;}
+.info-card ul li::before{content:'›';position:absolute;left:0;color:var(--gold);font-size:1.2rem;line-height:1.35;}
+
+/*  IMAGE ROW  */
+.image-row{display:grid;gap:1rem;margin-bottom:2rem;}
+.image-row.two{grid-template-columns:1fr 1fr;}
+.image-row.three{grid-template-columns:1fr 1fr 1fr;}
+.image-row.four{grid-template-columns:repeat(4,1fr);}
+.img-card{border-radius:8px;overflow:hidden;border:2px solid rgba(201,147,58,.3);box-shadow:0 4px 24px rgba(0,0,0,.4);aspect-ratio:16/10;position:relative;}
+.img-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
+.img-card:hover img{transform:scale(1.04);}
+.img-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:rgba(245,220,170,.85);font-family:'Playfair Display',serif;font-style:italic;font-size:.75rem;padding:.5rem .75rem;text-align:center;}
+
+/*  MCQ CARDS  */
+.mcq-section{margin-top:2rem;}
+.mcq-section h3{font-family:'Rye',cursive;font-size:1.1rem;color:var(--gold);margin-bottom:1.2rem;letter-spacing:.05em;}
+.mcq-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.mcq-box{background:rgba(253,246,227,.06);border:1px solid rgba(201,147,58,.2);border-radius:8px;padding:1.4rem;}
+.mcq-box .q-text{font-family:'Playfair Display',serif;font-weight:700;font-size:.95rem;color:var(--parchment);margin-bottom:1rem;line-height:1.5;}
+.mcq-opt{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem .7rem;border:1px solid rgba(201,147,58,.2);border-radius:5px;cursor:pointer;transition:all .2s;color:rgba(245,220,170,.75);font-size:.9rem;line-height:1.45;background:rgba(0,0,0,.15);margin-bottom:.4rem;}
+.mcq-opt:hover:not(.locked){background:rgba(201,147,58,.12);border-color:var(--gold);color:var(--parchment);}
+.mcq-opt.correct{background:rgba(90,122,74,.25);border-color:#5a7a4a;color:#b0e090;}
+.mcq-opt.wrong{background:rgba(139,58,26,.2);border-color:var(--rust);color:#ffaaaa;}
+.mcq-opt.locked{cursor:default;}
+.mcq-opt .letter{font-family:'Rye',cursive;font-size:.8rem;color:var(--gold);flex-shrink:0;margin-top:.1rem;}
+.mcq-feedback{margin-top:.75rem;padding:.6rem .8rem;border-radius:5px;font-style:italic;font-size:.85rem;line-height:1.5;display:none;}
+.mcq-feedback.show{display:block;}
+.mcq-feedback.correct{background:rgba(90,122,74,.2);color:#b0e090;}
+.mcq-feedback.wrong{background:rgba(139,58,26,.15);color:#ffbbaa;}
+
+/*  DIVIDER  */
+.ornament{text-align:center;color:var(--gold);opacity:.3;font-size:1.2rem;letter-spacing:.5em;margin:1rem 0;}
+
+/*  BIBLIOGRAPHY  */
+#bibliography{background:var(--deep);padding:4rem 2rem;}
+.bib-inner{max-width:900px;margin:0 auto;}
+.bib-inner h2{font-family:'Rye',cursive;color:var(--gold);font-size:1.8rem;margin-bottom:2rem;text-align:center;}
+.bib-list{display:flex;flex-direction:column;gap:.8rem;}
+.bib-list li{font-size:.9rem;color:rgba(245,220,170,.55);line-height:1.7;padding-left:2rem;text-indent:-2rem;font-style:italic;}
+.bib-list a{color:rgba(201,147,58,.7);text-decoration:none;}
+.bib-list a:hover{color:var(--gold);}
+
+/*  FOOTER  */
+footer{background:#060302;border-top:2px solid rgba(201,147,58,.2);padding:2rem;text-align:center;}
+footer p{font-family:'Playfair Display',serif;color:rgba(245,220,170,.35);font-size:.85rem;font-style:italic;}
+
+/*  REVEAL  */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:768px){
+  .content-grid,.content-grid.three{grid-template-columns:1fr;}
+  .mcq-pair{grid-template-columns:1fr;}
+  .image-row.three,.image-row.four{grid-template-columns:1fr 1fr;}
+  .nav-brand{font-size:.85rem;}
+  .nav-links a{padding:.8rem .7rem;font-size:.68rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Manifest Destiny</div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Information</a>
+    <a href="jeopardy.html">Jeopardy</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">Team A · 1812–1836 · Student Anthology</div>
+    <h1>Manifest Destiny</h1>
+    <div class="hero-sub">The Westward Expansion of a Nation</div>
+    <p class="hero-desc">"Go West, young man, and grow up with the country." The belief that American expansion to the Pacific was divinely ordained — and the trails, battles, and migrations that made it real.</p>
+    <div class="hero-scroll">↓</div>
+  </div>
+</section>
+
+
+<!-- 
+     OREGON TRAIL
+ -->
+<section class="topic" id="oregon">
+  <div class="topic-bg"></div>
+  <div class="topic-bg-overlay"></div>
+  <div class="topic-inner">
+
+    <div class="topic-header reveal">
+      <div class="section-label">Topic 1</div>
+      <div class="topic-year">1812 — 1840s</div>
+      <div class="topic-title">The Oregon Trail</div>
+      <div class="topic-tagline">2,170 miles of hope, hardship, and Manifest Destiny in motion.</div>
+    </div>
+
+    <!-- Images -->
+    <div class="image-row three reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Rocky Mountain Pass" loading="lazy"/>
+        <div class="img-caption">The Rocky Mountains — major landmark on the trail</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Prairie landscape" loading="lazy"/>
+        <div class="img-caption">The Great Plains — months of open travel</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Mountain trail" loading="lazy"/>
+        <div class="img-caption">Oregon Territory — the promised destination</div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-grid reveal">
+      <div class="info-card">
+        <h3>Background</h3>
+        <ul>
+          <li>Fur traders first traveled west to establish trade networks</li>
+          <li>Stretched 2,000 miles from Independence, Missouri to the Oregon Territory</li>
+          <li>Newspaper editor John L. O'Sullivan coined the phrase "Manifest Destiny"</li>
+          <li>That belief fueled mass migration along the Oregon Trail</li>
+          <li>Strong national pride in westward expansion, seen as a divine national mission</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Dangers &amp; Hardships</h3>
+        <ul>
+          <li>Journey lasted 4–6 months by covered wagon pulled by oxen or mules</li>
+          <li>Disease — especially cholera — killed thousands of travelers</li>
+          <li>Harsh weather, food shortages, and treacherous river crossings</li>
+          <li>Conflicts with Native American tribes whose lands were crossed</li>
+          <li>Despite the risks, fertile land in Oregon Territory motivated thousands</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-grid three reveal">
+      <div class="info-card">
+        <h3>Major Landmarks</h3>
+        <ul>
+          <li>The Platte River</li>
+          <li>Chimney Rock</li>
+          <li>The Rocky Mountains</li>
+          <li>The Columbia River</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Significance</h3>
+        <ul>
+          <li>Strengthened U.S. claims to Oregon Territory vs. Britain</li>
+          <li>Accelerated westward settlement dramatically</li>
+          <li>Increased tensions with Native American tribes</li>
+          <li>Demonstrated how Manifest Destiny shaped political decisions</li>
+          <li>Permanently changed the geographic and cultural landscape of the U.S.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Lasting Impact</h3>
+        <ul>
+          <li>Helped resolve the Oregon boundary dispute with Britain (1846)</li>
+          <li>Opened Oregon Territory to U.S. governance in 1848</li>
+          <li>Proved large-scale wagon migration was possible</li>
+          <li>The 1843 "Great Migration" of 1,000+ settlers proved the route</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Extra images -->
+    <div class="image-row two reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80" alt="Forest trail" loading="lazy"/>
+        <div class="img-caption">The final stretch — dense Oregon forests</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=800&q=80" alt="River crossing" loading="lazy"/>
+        <div class="img-caption">River crossings — one of the most dangerous moments</div>
+      </div>
+    </div>
+
+    <!-- MCQs from slide -->
+    <div class="mcq-section reveal">
+      <h3>Review Questions</h3>
+      <div class="mcq-pair">
+        <div class="mcq-box">
+          <div class="q-text">Q1: Which factor most directly explains why the Oregon Trail strengthened U.S. claims to the Oregon Territory?</div>
+          <div class="mcq-opt" data-q="o1" data-v="a"><span class="letter">A</span>The U.S. government immediately sent troops to occupy the region.</div>
+          <div class="mcq-opt" data-q="o1" data-v="b"><span class="letter">B</span>Large numbers of American settlers established permanent communities there.</div>
+          <div class="mcq-opt" data-q="o1" data-v="c"><span class="letter">C</span>Native American tribes formally ceded the land to the United States.</div>
+          <div class="mcq-opt" data-q="o1" data-v="d"><span class="letter">D</span>Mexico sold the territory to American settlers.</div>
+          <div class="mcq-feedback" id="o1-fb"></div>
+        </div>
+        <div class="mcq-box">
+          <div class="q-text">Q2: The dangers on the Oregon Trail most clearly illustrate which broader reality of Manifest Destiny?</div>
+          <div class="mcq-opt" data-q="o2" data-v="a"><span class="letter">A</span>Expansion required strong naval power.</div>
+          <div class="mcq-opt" data-q="o2" data-v="b"><span class="letter">B</span>Westward movement depended entirely on government funding.</div>
+          <div class="mcq-opt" data-q="o2" data-v="c"><span class="letter">C</span>Ideological beliefs often outweighed practical risks and hardships.</div>
+          <div class="mcq-opt" data-q="o2" data-v="d"><span class="letter">D</span>Most Americans opposed westward expansion.</div>
+          <div class="mcq-feedback" id="o2-fb"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 
+     SANTA FE TRAIL
+ -->
+<section class="topic" id="santafe">
+  <div class="topic-bg"></div>
+  <div class="topic-bg-overlay"></div>
+  <div class="topic-inner">
+
+    <div class="topic-header reveal">
+      <div class="section-label">Topic 2</div>
+      <div class="topic-year">1821 / 1830</div>
+      <div class="topic-title">Santa Fe &amp; Old Spanish Trail</div>
+      <div class="topic-tagline">Commerce, silver, and American influence pushing into the Southwest.</div>
+    </div>
+
+    <div class="image-row three reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&q=80" alt="Desert Southwest" loading="lazy"/>
+        <div class="img-caption">The arid Southwest — Santa Fe Trail territory</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1570641963303-92ce4845ed4c?w=600&q=80" alt="Desert landscape" loading="lazy"/>
+        <div class="img-caption">New Mexico desert — heart of the trade route</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1602088113235-229c19758e9f?w=600&q=80" alt="Adobe architecture" loading="lazy"/>
+        <div class="img-caption">Adobe architecture — Spanish borderland culture</div>
+      </div>
+    </div>
+
+    <div class="content-grid reveal">
+      <div class="info-card">
+        <h3>Background</h3>
+        <ul>
+          <li>Trade opened between the U.S. and Mexican territories after 1821</li>
+          <li>1821: Santa Fe Trail established as a major commercial route</li>
+          <li>1830: Old Spanish Trail developed, connecting New Mexico to California</li>
+          <li>Before 1821, Spain's mercantilist policy had blocked all American trade</li>
+          <li>Mexico's independence from Spain immediately opened the door</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Trade &amp; Commerce</h3>
+        <ul>
+          <li>American merchants brought manufactured goods: cloth, tools, hardware</li>
+          <li>Traded for Mexican silver, mules, and furs on the return trip</li>
+          <li>Route ran ~900 miles from Franklin/Independence, Missouri to Santa Fe</li>
+          <li>Old Spanish Trail extended commerce all the way to Los Angeles</li>
+          <li>Created enormous economic incentives for U.S. interest in the Southwest</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-grid two reveal">
+      <div class="info-card">
+        <h3>Significance</h3>
+        <ul>
+          <li>Helped Americans explore and map the Southwest region</li>
+          <li>Encouraged further migration westward into Mexican territory</li>
+          <li>Played a key role in U.S. interest in New Mexico and California</li>
+          <li>Increased economic connections with Mexican territories</li>
+          <li>American economic presence built tensions that led to the Mexican-American War (1846)</li>
+          <li>Trail route later became the Atchison, Topeka &amp; Santa Fe Railway</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>The Borderlands</h3>
+        <ul>
+          <li>Spanish (then Mexican) borderlands were a cultural collision zone</li>
+          <li>U.S., Native American, and Hispanic cultures competed in the same space</li>
+          <li>American commercial presence steadily eroded Mexican political control</li>
+          <li>Shows Manifest Destiny had deep economic motivations, not just ideological ones</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="image-row two reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=800&q=80" alt="Canyon landscape" loading="lazy"/>
+        <div class="img-caption">Canyon country along the Old Spanish Trail</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80" alt="Desert road" loading="lazy"/>
+        <div class="img-caption">The route west — commerce driving expansion</div>
+      </div>
+    </div>
+
+    <div class="mcq-section reveal">
+      <h3>Review Questions</h3>
+      <div class="mcq-pair">
+        <div class="mcq-box">
+          <div class="q-text">Q1: What was the primary purpose of the Santa Fe Trail when it was established in 1821?</div>
+          <div class="mcq-opt" data-q="s1" data-v="a"><span class="letter">A</span>To spread Christianity into the Southwest</div>
+          <div class="mcq-opt" data-q="s1" data-v="b"><span class="letter">B</span>To create a military base in New Mexico</div>
+          <div class="mcq-opt" data-q="s1" data-v="c"><span class="letter">C</span>To establish trade between the U.S. and Mexican territories</div>
+          <div class="mcq-opt" data-q="s1" data-v="d"><span class="letter">D</span>To search for gold in California</div>
+          <div class="mcq-feedback" id="s1-fb"></div>
+        </div>
+        <div class="mcq-box">
+          <div class="q-text">Q2: Why were the Santa Fe Trail and the Old Spanish Trail significant in American history?</div>
+          <div class="mcq-opt" data-q="s2" data-v="a"><span class="letter">A</span>They directly caused the Civil War</div>
+          <div class="mcq-opt" data-q="s2" data-v="b"><span class="letter">B</span>They helped increase American economic influence and interest in the Southwest</div>
+          <div class="mcq-opt" data-q="s2" data-v="c"><span class="letter">C</span>They were mainly used to transport enslaved people westward</div>
+          <div class="mcq-opt" data-q="s2" data-v="d"><span class="letter">D</span>They replaced all other trade routes in North America</div>
+          <div class="mcq-feedback" id="s2-fb"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 
+     MORMON TRAIL
+ -->
+<section class="topic" id="mormon">
+  <div class="topic-bg"></div>
+  <div class="topic-bg-overlay"></div>
+  <div class="topic-inner">
+
+    <div class="topic-header reveal">
+      <div class="section-label">Topic 3</div>
+      <div class="topic-year">1830 / 1847</div>
+      <div class="topic-title">The Mormon Trail &amp; LDS Church</div>
+      <div class="topic-tagline">Faith-driven migration — 1,300 miles from persecution to Salt Lake City.</div>
+    </div>
+
+    <div class="image-row three reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80" alt="Mountain valley" loading="lazy"/>
+        <div class="img-caption">Salt Lake Valley — the Saints' destination in 1847</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&q=80" alt="Great Plains" loading="lazy"/>
+        <div class="img-caption">The Great Plains crossing — Nauvoo to Utah</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1455156218388-5e61b526818b?w=600&q=80" alt="Mountain peaks" loading="lazy"/>
+        <div class="img-caption">The Wasatch Range — gateway to Salt Lake Valley</div>
+      </div>
+    </div>
+
+    <div class="content-grid reveal">
+      <div class="info-card">
+        <h3>Background</h3>
+        <ul>
+          <li>LDS Church founded by Joseph Smith in 1830 during intense religious revivalism</li>
+          <li>Emerged during the Second Great Awakening's surge of new denominations</li>
+          <li>Members faced violent persecution in Ohio, Missouri, and Illinois</li>
+          <li>Joseph Smith was murdered in 1844, creating a major leadership crisis</li>
+          <li>Brigham Young stepped up to lead the church and organize mass migration</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>The Migration</h3>
+        <ul>
+          <li>The Church organized a mass migration westward for safety and religious freedom</li>
+          <li>Brigham Young led thousands of followers across the Great Plains</li>
+          <li>The Mormon Trail stretched from Nauvoo, Illinois to Utah Territory — 1,300 miles</li>
+          <li>Settlers established Salt Lake City in 1847</li>
+          <li>In 1847 the Salt Lake Valley was Mexican territory — outside U.S. reach</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-grid reveal">
+      <div class="info-card">
+        <h3>Significance</h3>
+        <ul>
+          <li>Accelerated American settlement and development of the western frontier</li>
+          <li>Intensified national debates about religious freedom and minority rights</li>
+          <li>Played a key role in the creation of Utah Territory (1850)</li>
+          <li>Demonstrated the power of organized, faith-driven group migration</li>
+          <li>Strengthened westward expansion while reshaping religious freedom debates</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Irrigation &amp; Settlement</h3>
+        <ul>
+          <li>Settlers built extensive irrigation canals to bring mountain water to crops</li>
+          <li>Transformed arid desert land into viable farmland</li>
+          <li>Became a model for settlement across the entire arid West</li>
+          <li>The Utah War (1857) showed federal authority would follow settlers everywhere</li>
+          <li>Manifest Destiny meant total U.S. control — coast to coast, no exceptions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="image-row two reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80" alt="Snow mountains" loading="lazy"/>
+        <div class="img-caption">Winter crossing — the Saints faced brutal conditions</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=800&q=80" alt="Desert valley" loading="lazy"/>
+        <div class="img-caption">The Utah desert — transformed through irrigation</div>
+      </div>
+    </div>
+
+    <div class="mcq-section reveal">
+      <h3>Review Questions</h3>
+      <div class="mcq-pair">
+        <div class="mcq-box">
+          <div class="q-text">Q1: Brigham Young led the Saints into territory outside U.S. jurisdiction. Why was that a smart strategy?</div>
+          <div class="mcq-opt" data-q="m1" data-v="a"><span class="letter">A</span>The land was far more fertile than anything in the U.S.</div>
+          <div class="mcq-opt" data-q="m1" data-v="b"><span class="letter">B</span>Being outside the U.S. put them beyond the reach of the mobs and government that had persecuted them.</div>
+          <div class="mcq-opt" data-q="m1" data-v="c"><span class="letter">C</span>Mexico had promised them complete religious freedom.</div>
+          <div class="mcq-opt" data-q="m1" data-v="d"><span class="letter">D</span>The U.S. government paid them to settle the region.</div>
+          <div class="mcq-feedback" id="m1-fb"></div>
+        </div>
+        <div class="mcq-box">
+          <div class="q-text">Q2: The Utah War (1857) proved which point about Manifest Destiny?</div>
+          <div class="mcq-opt" data-q="m2" data-v="a"><span class="letter">A</span>The U.S. government respected Mormon self-governance in Utah.</div>
+          <div class="mcq-opt" data-q="m2" data-v="b"><span class="letter">B</span>No matter how far west settlers went, U.S. federal authority would follow — Manifest Destiny meant total control, coast to coast.</div>
+          <div class="mcq-opt" data-q="m2" data-v="c"><span class="letter">C</span>The federal government only cared about economic control, not political control.</div>
+          <div class="mcq-opt" data-q="m2" data-v="d"><span class="letter">D</span>Religious groups were treated differently from other western settlers.</div>
+          <div class="mcq-feedback" id="m2-fb"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 
+     BATTLE OF THE ALAMO
+ -->
+<section class="topic" id="alamo">
+  <div class="topic-bg"></div>
+  <div class="topic-bg-overlay"></div>
+  <div class="topic-inner">
+
+    <div class="topic-header reveal">
+      <div class="section-label">Topic 4</div>
+      <div class="topic-year">1836</div>
+      <div class="topic-title">The Battle of the Alamo</div>
+      <div class="topic-tagline">"Remember the Alamo!" — 13 days that changed Texas forever.</div>
+    </div>
+
+    <div class="image-row three reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Texas landscape" loading="lazy"/>
+        <div class="img-caption">Texas Hill Country — the land settlers died for</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1596003903436-bce6a50f8bc9?w=600&q=80" alt="Stone fortress" loading="lazy"/>
+        <div class="img-caption">Mission-style stone walls — the Alamo's architecture</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80" alt="Texas flag" loading="lazy"/>
+        <div class="img-caption">The Republic of Texas — born from the revolution</div>
+      </div>
+    </div>
+
+    <div class="content-grid reveal">
+      <div class="info-card">
+        <h3>Background</h3>
+        <ul>
+          <li>Mexico encouraged Americans to settle in Texas to help develop the region</li>
+          <li>Under Mexico's 1824 Constitution, settlers had to convert to Catholicism and become Mexican citizens</li>
+          <li>Cultural and political tensions between American settlers and Mexican government grew</li>
+          <li>The Texas Revolution began as settlers demanded independence</li>
+          <li>Texan forces occupied the old Alamo mission in San Antonio to defend the area</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>The Battle</h3>
+        <ul>
+          <li>February 23 – March 6, 1836: 13-day siege of the Alamo</li>
+          <li>~200 Texian defenders vs. Santa Anna's army of up to 6,000</li>
+          <li>Defenders included James Bowie, William Barret Travis, and Davy Crockett</li>
+          <li>The Alamo fell on March 6 — every male defender was killed</li>
+          <li>"Remember the Alamo!" became the rallying cry for independence</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-grid reveal">
+      <div class="info-card">
+        <h3>Significance</h3>
+        <ul>
+          <li>Inspired Texan resistance with the famous slogan "Remember the Alamo"</li>
+          <li>Became a powerful symbol of sacrifice in the Texas Revolution</li>
+          <li>Helped rally more volunteers to the Texan cause</li>
+          <li>Influenced the Texan victory at the Battle of San Jacinto (April 21, 1836)</li>
+          <li>Sam Houston captured Santa Anna — Texas won independence</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Lasting Impact</h3>
+        <ul>
+          <li>Republic of Texas established (1836) — independent for 9 years</li>
+          <li>U.S. annexation of Texas in 1845 triggered the Mexican-American War</li>
+          <li>That war resulted in the U.S. gaining California, Nevada, Utah, and more</li>
+          <li>The Alamo became one of America's most enduring myths of heroic sacrifice</li>
+          <li>Demonstrated how American settlers in foreign territory drove expansionism</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="image-row two reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Historic stone building" loading="lazy"/>
+        <div class="img-caption">Mission architecture — the Alamo's Spanish origins</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=80" alt="Battle site" loading="lazy"/>
+        <div class="img-caption">San Antonio — site of the battle and the turning point</div>
+      </div>
+    </div>
+
+    <div class="mcq-section reveal">
+      <h3>Review Questions</h3>
+      <div class="mcq-pair">
+        <div class="mcq-box">
+          <div class="q-text">Q1: Under Mexico's 1824 Constitution, American settlers in Texas were required to do what?</div>
+          <div class="mcq-opt" data-q="a1" data-v="a"><span class="letter">A</span>Pay a land tax to the Mexican government</div>
+          <div class="mcq-opt" data-q="a1" data-v="b"><span class="letter">B</span>Give up their U.S. citizenship permanently</div>
+          <div class="mcq-opt" data-q="a1" data-v="c"><span class="letter">C</span>Convert to Catholicism and become Mexican citizens</div>
+          <div class="mcq-opt" data-q="a1" data-v="d"><span class="letter">D</span>Get approval from the Spanish Crown before settling</div>
+          <div class="mcq-feedback" id="a1-fb"></div>
+        </div>
+        <div class="mcq-box">
+          <div class="q-text">Q2: The Alamo defenders all died. So why is it considered a turning point in the Texas Revolution?</div>
+          <div class="mcq-opt" data-q="a2" data-v="a"><span class="letter">A</span>It significantly weakened Santa Anna's army for future battles</div>
+          <div class="mcq-opt" data-q="a2" data-v="b"><span class="letter">B</span>Its propaganda value fueled the rage that won San Jacinto</div>
+          <div class="mcq-opt" data-q="a2" data-v="c"><span class="letter">C</span>It convinced the U.S. government to secretly send military aid</div>
+          <div class="mcq-opt" data-q="a2" data-v="d"><span class="letter">D</span>Santa Anna agreed to a ceasefire after the heavy losses</div>
+          <div class="mcq-feedback" id="a2-fb"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BIBLIOGRAPHY -->
+<section id="bibliography">
+  <div class="bib-inner">
+    <h2>Bibliography</h2>
+    <ul class="bib-list reveal">
+      <li>Encyclopaedia Britannica. "Oregon Trail." <a href="https://www.britannica.com/topic/Oregon-Trail" target="_blank">britannica.com</a></li>
+      <li>National Park Service. "Oregon National Historic Trail." <a href="https://www.nps.gov/oreg/index.htm" target="_blank">nps.gov</a></li>
+      <li>Encyclopaedia Britannica. "Santa Fe Trail." <a href="https://www.britannica.com/topic/Santa-Fe-Trail" target="_blank">britannica.com</a></li>
+      <li>National Park Service. "Santa Fe National Historic Trail." <a href="https://www.nps.gov/safe/index.htm" target="_blank">nps.gov</a></li>
+      <li>Encyclopaedia Britannica. "Mormon Trail." <a href="https://www.britannica.com/topic/Mormon-Trail" target="_blank">britannica.com</a></li>
+      <li>National Park Service. "Mormon Pioneer National Historic Trail." <a href="https://www.nps.gov/mopi/index.htm" target="_blank">nps.gov</a></li>
+      <li>The Church of Jesus Christ of Latter-day Saints. "Pioneer History." <a href="https://history.churchofjesuschrist.org" target="_blank">churchofjesuschrist.org</a></li>
+      <li>Encyclopaedia Britannica. "Battle of the Alamo." <a href="https://www.britannica.com/event/Battle-of-the-Alamo-San-Antonio-Texas-United-States-1836" target="_blank">britannica.com</a></li>
+      <li>Savvas Learning Company. <em>United States History Interactive Text</em>, 5.4–6.3.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="topic" id="essential-question">
+  <div class="topic-inner">
+
+    <div class="topic-header reveal">
+      <div class="section-label">Essential Question</div>
+      <div class="topic-title">Geography and the Growth of Nations</div>
+      <div class="topic-tagline">How land, people, and the environment shape societies</div>
+    </div>
+
+    <div class="content-grid full reveal">
+      <div class="info-card">
+        <h3>Explanation</h3>
+        <ul>
+          <li>
+          The westward expansion of the United States shows how geography and human choices shape the development of societies. Physical geography played a major role in determining where people could travel and settle. Mountain ranges, rivers, plains, and deserts influenced the routes that pioneers used as they moved west. Trails like the Oregon Trail and Santa Fe Trail followed natural pathways through the landscape that made long distance travel possible.
+          </li>
+
+          <li>
+          Human geography also shaped these regions. Settlers brought their culture, religion, and economic systems with them as they expanded westward. Mormon communities built irrigation systems in the Salt Lake Valley, transforming a dry area into farmland. Traders along the Santa Fe Trail connected distant regions through commerce and cultural exchange.
+          </li>
+
+          <li>
+          The interaction between people and the environment also led to conflict and change. Expansion created competition over land and resources between Native Americans, American settlers, and the Mexican government. These struggles eventually shaped the political boundaries and development of the United States. Overall, the story of westward expansion shows that geography and human decisions constantly influence each other in the growth of societies and nations.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Manifest Destiny Anthology · Team A · 10-1 · Standards: LA 09-10.RH.01 · 09-10.RI.01 · 09-10.WST.06</p>
+</footer>
+
+<script>
+// Scroll reveal
+const ro = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// MCQ answers (from slideshow)
+const ANS = {
+  o1:{c:'b',e:'Large numbers of American settlers establishing permanent communities physically demonstrated U.S. presence and intent, strengthening territorial claims against Britain.'},
+  o2:{c:'c',e:'Settlers knowingly risked disease, starvation, and death to pursue Manifest Destiny — proving ideological beliefs outweighed practical risks and hardships.'},
+  s1:{c:'c',e:'The Santa Fe Trail was primarily a commercial highway — American merchants trading manufactured goods for Mexican silver, mules, and furs.'},
+  s2:{c:'b',e:"The trails increased American economic influence and familiarity with the Southwest, fueling U.S. interest that eventually led to the Mexican-American War."},
+  m1:{c:'b',e:"The Saints had been driven out of Ohio, Missouri, and Illinois. Going outside U.S. jurisdiction meant federal authorities and violent mobs couldn't legally touch them."},
+  m2:{c:'b',e:"The Utah War showed that no matter how far settlers went, U.S. federal authority followed — Manifest Destiny meant total control of the continent."},
+  a1:{c:'c',e:"Mexico's 1824 Constitution required American settlers to convert to Catholicism and become Mexican citizens — conditions most settlers ignored, feeding major political tensions."},
+  a2:{c:'b',e:'"Remember the Alamo!" became the emotional rallying cry that drove Sam Houston\'s forces to crush Santa Anna at San Jacinto weeks later.'},
+};
+
+document.querySelectorAll('.mcq-opt').forEach(btn=>{
+  btn.addEventListener('click', function(){
+    const q = this.dataset.q, v = this.dataset.v;
+    const box = this.closest('.mcq-box');
+    if(box.dataset.answered) return;
+    box.dataset.answered = '1';
+    const d = ANS[q]; if(!d) return;
+    box.querySelectorAll('.mcq-opt').forEach(b=>{
+      b.classList.add('locked');
+      if(b.dataset.v === d.c) b.classList.add('correct');
+      else if(b.dataset.v === v) b.classList.add('wrong');
+    });
+    const fb = document.getElementById(q+'-fb');
+    if(fb){
+      fb.textContent = (v===d.c ? ' Correct! ' : ' Not quite. ') + d.e;
+      fb.className = 'mcq-feedback show ' + (v===d.c ? 'correct' : 'wrong');
+    }
+  });
+});
+</script>
+</body>
+</html>
